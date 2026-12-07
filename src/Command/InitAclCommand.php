@@ -25,7 +25,7 @@ use Symfony\Component\Security\Acl\Dbal\Schema;
  */
 final class InitAclCommand extends Command
 {
-    protected static $defaultName = 'acl:init';
+    protected static string $defaultName = 'acl:init';
 
     public function __construct(private Connection $connection, private Schema $schema)
     {

@@ -33,7 +33,7 @@ use function count;
  */
 final class SetAclCommand extends Command
 {
-    protected static $defaultName = 'acl:set';
+    protected static string $defaultName = 'acl:set';
 
     public function __construct(private MutableAclProviderInterface $provider)
     {
