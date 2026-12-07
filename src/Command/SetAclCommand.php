@@ -35,13 +35,9 @@ final class SetAclCommand extends Command
 {
     protected static $defaultName = 'acl:set';
 
-    private $provider;
-
-    public function __construct(MutableAclProviderInterface $provider)
+    public function __construct(private MutableAclProviderInterface $provider)
     {
         parent::__construct();
-
-        $this->provider = $provider;
     }
 
     /**

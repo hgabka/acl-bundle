@@ -27,16 +27,9 @@ final class InitAclCommand extends Command
 {
     protected static $defaultName = 'acl:init';
 
-    private $connection;
-
-    private $schema;
-
-    public function __construct(Connection $connection, Schema $schema)
+    public function __construct(private Connection $connection, private Schema $schema)
     {
         parent::__construct();
-
-        $this->connection = $connection;
-        $this->schema = $schema;
     }
 
     /**
