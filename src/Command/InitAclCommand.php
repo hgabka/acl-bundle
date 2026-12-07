@@ -28,6 +28,7 @@ final class InitAclCommand extends Command
     protected static $defaultName = 'acl:init';
 
     private $connection;
+
     private $schema;
 
     public function __construct(Connection $connection, Schema $schema)
@@ -45,16 +46,17 @@ final class InitAclCommand extends Command
     {
         $this
             ->setDescription('Creates ACL tables in the database')
-            ->setHelp(<<<'EOF'
-The <info>%command.name%</info> command creates ACL tables in the database.
+            ->setHelp(
+                <<<'EOF'
+                    The <info>%command.name%</info> command creates ACL tables in the database.
 
-  <info>php %command.full_name%</info>
+                      <info>php %command.full_name%</info>
 
-The name of the DBAL connection must be configured in the <info>acl.connection</info> variable of your acl configuration file.
+                    The name of the DBAL connection must be configured in the <info>acl.connection</info> variable of your acl configuration file.
 
-  <info>acl:
-    connection: default</info>
-EOF
+                      <info>acl:
+                        connection: default</info>
+                    EOF
             )
         ;
     }
@@ -67,7 +69,7 @@ EOF
         try {
             $this->schema->addToSchema($this->connection->createSchemaManager()->introspectSchema());
         } catch (SchemaException $e) {
-            $output->writeln('Aborting: '.$e->getMessage());
+            $output->writeln('Aborting: ' . $e->getMessage());
 
             return 1;
         }

@@ -11,6 +11,7 @@
 
 namespace Symfony\Bundle\AclBundle\Command;
 
+use InvalidArgumentException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -22,6 +23,8 @@ use Symfony\Component\Security\Acl\Domain\UserSecurityIdentity;
 use Symfony\Component\Security\Acl\Exception\AclAlreadyExistsException;
 use Symfony\Component\Security\Acl\Model\MutableAclProviderInterface;
 use Symfony\Component\Security\Acl\Permission\MaskBuilder;
+
+use function count;
 
 /**
  * Sets ACL for objects.
@@ -48,27 +51,28 @@ final class SetAclCommand extends Command
     {
         $this
             ->setDescription('Sets ACL for objects')
-            ->setHelp(<<<EOF
-The <info>%command.name%</info> command sets ACL.
-The ACL system must have been initialized with the <info>acl:init</info> command.
+            ->setHelp(
+                <<<EOF
+                    The <info>%command.name%</info> command sets ACL.
+                    The ACL system must have been initialized with the <info>acl:init</info> command.
 
-To set <comment>VIEW</comment> and <comment>EDIT</comment> permissions for the user <comment>kevin</comment> on the instance of
-<comment>Acme\MyClass</comment> having the identifier <comment>42</comment>:
+                    To set <comment>VIEW</comment> and <comment>EDIT</comment> permissions for the user <comment>kevin</comment> on the instance of
+                    <comment>Acme\MyClass</comment> having the identifier <comment>42</comment>:
 
-  <info>php %command.full_name% --user=Symfony/Component/Security/Core/User/User:kevin VIEW EDIT Acme/MyClass:42</info>
+                      <info>php %command.full_name% --user=Symfony/Component/Security/Core/User/User:kevin VIEW EDIT Acme/MyClass:42</info>
 
-Note that you can use <comment>/</comment> instead of <comment>\\ </comment>for the namespace delimiter to avoid any
-problem.
+                    Note that you can use <comment>/</comment> instead of <comment>\\ </comment>for the namespace delimiter to avoid any
+                    problem.
 
-To set permissions for a role, use the <info>--role</info> option:
+                    To set permissions for a role, use the <info>--role</info> option:
 
-  <info>php %command.full_name% --role=ROLE_USER VIEW Acme/MyClass:1936</info>
+                      <info>php %command.full_name% --role=ROLE_USER VIEW Acme/MyClass:1936</info>
 
-To set permissions at the class scope, use the <info>--class-scope</info> option:
+                    To set permissions at the class scope, use the <info>--class-scope</info> option:
 
-  <info>php %command.full_name% --class-scope --user=Symfony/Component/Security/Core/User/User:anne OWNER Acme/MyClass:42</info>
+                      <info>php %command.full_name% --class-scope --user=Symfony/Component/Security/Core/User/User:anne OWNER Acme/MyClass:42</info>
 
-EOF
+                    EOF
             )
             ->addArgument('arguments', InputArgument::IS_ARRAY | InputArgument::REQUIRED, 'A list of permissions and object identities (class name and ID separated by a column)')
             ->addOption('user', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'A list of security identities')
@@ -88,7 +92,7 @@ EOF
         foreach ($input->getArgument('arguments') as $argument) {
             $data = explode(':', $argument, 2);
 
-            if (\count($data) > 1) {
+            if (count($data) > 1) {
                 $objectIdentities[] = new ObjectIdentity($data[1], strtr($data[0], '/', '\\'));
             } else {
                 $maskBuilder->add($data[0]);
@@ -103,7 +107,7 @@ EOF
         $classScopeOption = $input->getOption('class-scope');
 
         if (empty($userOption) && empty($roleOption)) {
-            throw new \InvalidArgumentException('A Role or a User must be specified.');
+            throw new InvalidArgumentException('A Role or a User must be specified.');
         }
 
         // Create security identities
@@ -113,8 +117,8 @@ EOF
             foreach ($userOption as $user) {
                 $data = explode(':', $user, 2);
 
-                if (1 === \count($data)) {
-                    throw new \InvalidArgumentException('The user must follow the format "Acme/MyUser:username".');
+                if (1 === count($data)) {
+                    throw new InvalidArgumentException('The user must follow the format "Acme/MyUser:username".');
                 }
 
                 $securityIdentities[] = new UserSecurityIdentity($data[1], strtr($data[0], '/', '\\'));

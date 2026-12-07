@@ -11,6 +11,7 @@
 
 namespace Symfony\Bundle\AclBundle\DependencyInjection;
 
+use LogicException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Console\Application;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -35,7 +36,7 @@ class AclExtension extends Extension
         $mainConfig = $this->getConfiguration($configs, $container);
         $config = $this->processConfiguration($mainConfig, $configs);
 
-        $loader = new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
+        $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('acl.yaml');
 
         if (class_exists(Application::class)) {
@@ -46,7 +47,7 @@ class AclExtension extends Extension
             $container->setAlias('security.acl.cache', $config['cache']['id']);
         } elseif (isset($config['cache']['pool'])) {
             if (!class_exists(PsrAclCache::class)) {
-                throw new \LogicException('The "cache.pool" option requires "symfony/security-acl" 3.2 or higher, try upgrading the package.');
+                throw new LogicException('The "cache.pool" option requires "symfony/security-acl" 3.2 or higher, try upgrading the package.');
             }
 
             $container->register('security.acl.cache.psr', PsrAclCache::class)
