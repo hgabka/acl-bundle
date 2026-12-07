@@ -21,7 +21,9 @@ use Symfony\Component\Security\Acl\Dbal\Schema;
  */
 class AclSchemaListener
 {
-    public function __construct(private Schema $schema) {}
+    public function __construct(private Schema $schema)
+    {
+    }
 
     public function postGenerateSchema(GenerateSchemaEventArgs $args): void
     {
