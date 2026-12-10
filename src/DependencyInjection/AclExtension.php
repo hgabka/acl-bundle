@@ -11,6 +11,7 @@
 
 namespace Symfony\Bundle\AclBundle\DependencyInjection;
 
+use Exception;
 use LogicException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Console\Application;
@@ -29,7 +30,7 @@ use Symfony\Component\Security\Acl\Domain\PsrAclCache;
 class AclExtension extends Extension
 {
     /**
-     * {@inheritdoc}
+     * @throws Exception
      */
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -94,9 +95,6 @@ class AclExtension extends Extension
         $container->setParameter('security.acl.dbal.sid_table_name', $config['tables']['security_identity']);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getNamespace(): string
     {
         return 'http://symfony.com/schema/dic/acl';

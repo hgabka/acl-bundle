@@ -35,7 +35,7 @@ final class SetAclCommand extends Command
 {
     protected static string $defaultName = 'acl:set';
 
-    public function __construct(private MutableAclProviderInterface $provider)
+    public function __construct(private readonly MutableAclProviderInterface $provider)
     {
         parent::__construct();
     }
@@ -132,7 +132,7 @@ final class SetAclCommand extends Command
             // Creates a new ACL if it does not already exist
             try {
                 $this->provider->createAcl($objectIdentity);
-            } catch (AclAlreadyExistsException $e) {
+            } catch (AclAlreadyExistsException) {
             }
 
             $acl = $this->provider->findAcl($objectIdentity, $securityIdentities);

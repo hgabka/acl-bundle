@@ -19,7 +19,7 @@ use Symfony\Component\Security\Acl\Dbal\Schema;
  *
  * @author Johannes M. Schmitt <schmittjoh@gmail.com>
  */
-class AclSchemaListener
+readonly class AclSchemaListener
 {
     public function __construct(private Schema $schema)
     {

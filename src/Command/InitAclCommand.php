@@ -12,6 +12,7 @@
 namespace Symfony\Bundle\AclBundle\Command;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Schema\SchemaException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -27,7 +28,7 @@ final class InitAclCommand extends Command
 {
     protected static string $defaultName = 'acl:init';
 
-    public function __construct(private Connection $connection, private Schema $schema)
+    public function __construct(private readonly Connection $connection, private readonly Schema $schema)
     {
         parent::__construct();
     }
@@ -55,7 +56,7 @@ final class InitAclCommand extends Command
     }
 
     /**
-     * {@inheritdoc}
+     * @throws Exception
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
