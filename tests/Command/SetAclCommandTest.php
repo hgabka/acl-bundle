@@ -2,6 +2,7 @@
 
 namespace Symfony\Bundle\AclBundle\Tests\Command;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\AclBundle\Command\SetAclCommand;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -70,7 +71,7 @@ class SetAclCommandTest extends TestCase
     {
         $tester = new CommandTester(new SetAclCommand($this->createStub(MutableAclProviderInterface::class)));
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('A Role or a User must be specified.');
         $tester->execute(['arguments' => ['VIEW', 'A:1']]);
     }
@@ -79,7 +80,7 @@ class SetAclCommandTest extends TestCase
     {
         $tester = new CommandTester(new SetAclCommand($this->createStub(MutableAclProviderInterface::class)));
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('The user must follow the format');
         $tester->execute(['arguments' => ['VIEW', 'A:1'], '--user' => ['kevin']]);
     }
