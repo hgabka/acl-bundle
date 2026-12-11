@@ -16,13 +16,13 @@ class AclSchemaListenerTest extends TestCase
         $target = new DbalSchema();
         $this->assertFalse($target->hasTable('acl_classes'));
 
-        (new AclSchemaListener(new Schema([
+        new AclSchemaListener(new Schema([
             'class_table_name' => 'acl_classes',
             'entry_table_name' => 'acl_entries',
             'oid_table_name' => 'acl_object_identities',
             'oid_ancestors_table_name' => 'acl_object_identity_ancestors',
             'sid_table_name' => 'acl_security_identities',
-        ])))->postGenerateSchema(new GenerateSchemaEventArgs($this->createStub(EntityManagerInterface::class), $target));
+        ]))->postGenerateSchema(new GenerateSchemaEventArgs($this->createStub(EntityManagerInterface::class), $target));
 
         foreach (['acl_classes', 'acl_entries', 'acl_object_identities', 'acl_object_identity_ancestors', 'acl_security_identities'] as $table) {
             $this->assertTrue($target->hasTable($table), $table);

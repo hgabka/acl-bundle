@@ -24,7 +24,7 @@ class SetAclCommandTest extends TestCase
         $provider->method('findAcl')->willReturn($acl);
         $provider->expects($this->once())->method('updateAcl')->with($acl);
 
-        $mask = (new MaskBuilder())->add('VIEW')->add('EDIT')->get();
+        $mask = new MaskBuilder()->add('VIEW')->add('EDIT')->get();
         $acl->expects($this->once())->method('insertObjectAce')->with($this->equalTo(new RoleSecurityIdentity('ROLE_USER')), $mask);
         $acl->expects($this->never())->method('insertClassAce');
 
@@ -42,7 +42,7 @@ class SetAclCommandTest extends TestCase
 
         $acl->expects($this->once())->method('insertClassAce')->with(
             $this->equalTo(new UserSecurityIdentity('kevin', 'Symfony\\Component\\Security\\Core\\User\\User')),
-            (new MaskBuilder())->add('OWNER')->get()
+            new MaskBuilder()->add('OWNER')->get()
         );
         $acl->expects($this->never())->method('insertObjectAce');
 
