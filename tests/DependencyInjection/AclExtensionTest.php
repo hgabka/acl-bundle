@@ -14,7 +14,7 @@ class AclExtensionTest extends TestCase
     private function load(array $config = []): ContainerBuilder
     {
         $container = new ContainerBuilder();
-        (new AclExtension())->load([$config], $container);
+        new AclExtension()->load([$config], $container);
 
         return $container;
     }
@@ -88,6 +88,6 @@ class AclExtensionTest extends TestCase
 
     public function testNamespace(): void
     {
-        $this->assertSame('http://symfony.com/schema/dic/acl', (new AclExtension())->getNamespace());
+        $this->assertSame('http://symfony.com/schema/dic/acl', new AclExtension()->getNamespace());
     }
 }

@@ -11,7 +11,7 @@ class ConfigurationTest extends TestCase
 {
     private function process(array ...$configs): array
     {
-        return (new Processor())->processConfiguration(new Configuration(), $configs);
+        return new Processor()->processConfiguration(new Configuration(), $configs);
     }
 
     public function testDefaults(): void
