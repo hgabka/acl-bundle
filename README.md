@@ -66,3 +66,7 @@ MIT
 - Minimum PHP 8.4.
 - Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
 - BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak).
+
+## 8.10.0
+
+- Kódkarbantartás: típusok és docblockok, PHPStan 5-7. szint hibamentes.
