@@ -11,6 +11,8 @@
 
 namespace Symfony\Bundle\AclBundle\DependencyInjection;
 
+use InvalidArgumentException;
+use RuntimeException;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
@@ -19,10 +21,13 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
  *
  * @author Johannes M. Schmitt <schmittjoh@gmail.com>
  */
-class Configuration implements ConfigurationInterface
+readonly class Configuration implements ConfigurationInterface
 {
     /**
      * Generates the configuration tree builder.
+     *
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
      *
      * @return TreeBuilder The tree builder
      */
