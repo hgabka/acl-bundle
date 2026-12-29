@@ -9,6 +9,9 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\AclBundle\EventListener\AclSchemaListener;
 use Symfony\Component\Security\Acl\Dbal\Schema;
 
+/**
+ * @coversNothing
+ */
 class AclSchemaListenerTest extends TestCase
 {
     public function testAclTablesAreMergedIntoTheGeneratedSchema(): void

@@ -9,16 +9,11 @@ use Symfony\Bundle\AclBundle\DependencyInjection\AclExtension;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Security\Acl\Domain\PsrAclCache;
 
+/**
+ * @coversNothing
+ */
 class AclExtensionTest extends TestCase
 {
-    private function load(array $config = []): ContainerBuilder
-    {
-        $container = new ContainerBuilder();
-        new AclExtension()->load([$config], $container);
-
-        return $container;
-    }
-
     public function testDefaultsUseTheDbalProvider(): void
     {
         $container = $this->load();
@@ -89,5 +84,13 @@ class AclExtensionTest extends TestCase
     public function testNamespace(): void
     {
         $this->assertSame('http://symfony.com/schema/dic/acl', new AclExtension()->getNamespace());
+    }
+
+    private function load(array $config = []): ContainerBuilder
+    {
+        $container = new ContainerBuilder();
+        new AclExtension()->load([$config], $container);
+
+        return $container;
     }
 }
