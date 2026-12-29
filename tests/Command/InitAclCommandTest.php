@@ -11,31 +11,11 @@ use Symfony\Bundle\AclBundle\Command\InitAclCommand;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Security\Acl\Dbal\Schema;
 
+/**
+ * @coversNothing
+ */
 class InitAclCommandTest extends TestCase
 {
-    private function aclSchema(): Schema
-    {
-        return new Schema([
-            'class_table_name' => 'acl_classes',
-            'entry_table_name' => 'acl_entries',
-            'oid_table_name' => 'acl_object_identities',
-            'oid_ancestors_table_name' => 'acl_object_identity_ancestors',
-            'sid_table_name' => 'acl_security_identities',
-        ]);
-    }
-
-    private function connection(DbalSchema $existing): Connection
-    {
-        $schemaManager = $this->createStub(AbstractSchemaManager::class);
-        $schemaManager->method('introspectSchema')->willReturn($existing);
-
-        $connection = $this->createMock(Connection::class);
-        $connection->method('createSchemaManager')->willReturn($schemaManager);
-        $connection->method('getDatabasePlatform')->willReturn(new SQLitePlatform());
-
-        return $connection;
-    }
-
     public function testCreatesTables(): void
     {
         $executed = [];
@@ -65,5 +45,28 @@ class InitAclCommandTest extends TestCase
 
         $this->assertSame(1, $tester->execute([]));
         $this->assertStringContainsString('Aborting:', $tester->getDisplay());
+    }
+
+    private function aclSchema(): Schema
+    {
+        return new Schema([
+            'class_table_name' => 'acl_classes',
+            'entry_table_name' => 'acl_entries',
+            'oid_table_name' => 'acl_object_identities',
+            'oid_ancestors_table_name' => 'acl_object_identity_ancestors',
+            'sid_table_name' => 'acl_security_identities',
+        ]);
+    }
+
+    private function connection(DbalSchema $existing): Connection
+    {
+        $schemaManager = $this->createStub(AbstractSchemaManager::class);
+        $schemaManager->method('introspectSchema')->willReturn($existing);
+
+        $connection = $this->createMock(Connection::class);
+        $connection->method('createSchemaManager')->willReturn($schemaManager);
+        $connection->method('getDatabasePlatform')->willReturn(new SQLitePlatform());
+
+        return $connection;
     }
 }

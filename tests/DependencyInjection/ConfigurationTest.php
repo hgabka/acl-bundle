@@ -7,13 +7,11 @@ use Symfony\Bundle\AclBundle\DependencyInjection\Configuration;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\Definition\Processor;
 
+/**
+ * @coversNothing
+ */
 class ConfigurationTest extends TestCase
 {
-    private function process(array ...$configs): array
-    {
-        return new Processor()->processConfiguration(new Configuration(), $configs);
-    }
-
     public function testDefaults(): void
     {
         $config = $this->process([]);
@@ -55,5 +53,10 @@ class ConfigurationTest extends TestCase
         $this->expectException(InvalidConfigurationException::class);
         $this->expectExceptionMessage('You cannot set both a cache service id and cache pool');
         $this->process(['cache' => ['id' => 'my.cache', 'pool' => 'cache.app']]);
+    }
+
+    private function process(array ...$configs): array
+    {
+        return new Processor()->processConfiguration(new Configuration(), $configs);
     }
 }
