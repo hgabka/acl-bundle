@@ -1,6 +1,6 @@
 # hgabka/acl-bundle
 
-A Symfony `AclBundle` saját fork-ja (`symfony/acl-bundle` helyettesítője: a `composer.json` `replace` mezője miatt a két csomag nem telepíthető egyszerre). A bundle a [`symfony/security-acl`](../security-acl) könyvtárat köti be Symfonyba, és objektum-szintű jogosultságkezelést (ACL) ad: ezzel adott domain objektumokhoz lehet hozzáférést rendelni felhasználókhoz vagy szerepekhez.
+A Symfony `AclBundle` saját fork-ja (`symfony/acl-bundle` helyettesítője: a `composer.json` `replace` mezője miatt a két csomag nem telepíthető egyszerre). A bundle a [`symfony/security-acl`](https://github.com/hgabka/security-acl) könyvtárat köti be Symfonyba, és objektum-szintű jogosultságkezelést (ACL) ad: ezzel adott domain objektumokhoz lehet hozzáférést rendelni felhasználókhoz vagy szerepekhez.
 
 A fork célja a Symfony 7/8 és PHP 8.4+ kompatibilitás (`symfony/*` ^7.0|^8.1, `symfony/security-acl` ^7.1|^8.0). A névtér változatlanul `Symfony\Bundle\AclBundle`, így a `hgabka/utils-bundle` ACL funkciói (`AclHelper`, `AclVoter`, `hgabka:acl:*` parancsok) ugyanezt a névteret használják.
 
@@ -57,10 +57,6 @@ composer install
 ./vendor/bin/simple-phpunit
 ```
 
-## Licenc
-
-MIT
-
 ## 8.1.0: PHP 8.4 és típusos property-k
 
 - Minimum PHP 8.4.
@@ -70,3 +66,7 @@ MIT
 ## 8.10.0
 
 - Kódkarbantartás: típusok és docblockok, PHPStan 5-7. szint hibamentes.
+
+## Licenc
+
+MIT
